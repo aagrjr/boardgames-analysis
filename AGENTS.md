@@ -74,6 +74,30 @@ These figures were calculated from the export and underpin the page's verdicts. 
 
 **His BG Stats export is the source of truth for plays, not the BGG collection CSV.** The CSV carries only cumulative `numplays` with no dates, and misses plays for games with no collection status (1,387 against BGG's 1,396). The JSON has every play with `playDateYmd`, `playerScores`, `durationMin` and location, which is how solo share, player counts and session length became measurable at all. Ask for it rather than inferring any of this. Keep other people's names out of this repo: refer to co-players by role, never by name.
 
+**The best predictor is real duration at two players, and the cliff is 75 minutes.** Measured over 149 games he has played at two with a logged duration:
+
+| Real median duration at 2 | Games | Median plays | Played once and never again |
+|---|---|---|---|
+| up to 25 min | 45 | 3 | 29% |
+| 25-45 min | 36 | 2 | 50% |
+| 45-75 min | 37 | 2 | 43% |
+| **over 75 min** | **31** | **1** | **71%** |
+
+**Among games of weight 3.4 and above played at two, 13 of 16 were played exactly once and never again.** The only repeats are Ark Nova (5), Unconscious Mind (5) and Inferno (2). This is the sharpest result in the project and it is behavioural, not a rating.
+
+**Predict a candidate's real duration before judging it: multiply the BGG maximum playing time by the ratio for its weight band.** His sessions run shorter than the box says, but only for lighter games — heavy ones do not compress at all:
+
+| Weight | real / BGG max | n |
+|---|---|---|
+| under 2.0 | 0.53 | 33 |
+| 2.0-2.8 | 0.74 | 31 |
+| 2.8-3.4 | 0.62 | 13 |
+| **3.4+** | **0.93** | 3 |
+
+So a 90-minute box at weight 2.8 is really about 56 minutes for him and survives; the same 90 minutes at weight 3.9 is about 84 and lands past the cliff. **Never quote the box time as if it were his time, and never assume a heavy game will play faster at two.**
+
+**BGG "best at two" is a weak secondary signal, not a veto.** Among games he has played at two: best-at-two games have a median of 2 plays with 44% played once; the rest have a median of 1 with 56% once. Real enough to break a tie, far weaker than duration. This supersedes the older "best with two does not predict plays" note, which was computed from the collection CSV without play-level data.
+
 **The 3.35 weight line:** games from 3.00 to 3.35 have a median of four plays; above 3.35, the median is two. Recomputed over the 97 owned standalone games in the 2026-12-30 export: below 2.5 → median 5 plays (n=63), 2.5–3.35 → 4 (n=19), above 3.35 → **2** (n=15). The light band's median rose from 3 because the purge removed its dead games; the heavy band's median did not move.
 
 **The "long cooperative games fail" rule was wrong about the mechanism — treat it as a weak prior, never a veto.** The record it was built on: six long coops tried, none past three plays, four of six sold (Mansions of Madness 180min, Robinson Crusoe 120min, Spirit Island 120min, Chronicles of Crime 90min sold; Deep Regrets 150min, Sherlock Holmes Consulting Detective 120min owned). Short coops thrive by contrast — Hanabi 10 plays, Pandemic Legacy: Season 1 9, Sherlock 13 7, Pandemic 6, Just One 5. **But Vantage breaks it.** At 180 minutes it is the longest of the lot, and the user played it three times in the first days of owning it (2026-11-09, -14 and -16; the export still shows 1, see the lag rule). So duration is not what killed the others, and the failures do not share a weight either (Spirit Island 4.0 and Chronicles of Crime 2.1 both died). What the six do share is a scripted campaign or scenario book that has to be resumed; Vantage resets to a fresh planet every session. Until that is measured, say "long coops have a bad record here, with one clear exception" and let play counts decide — do not argue a purchase down on length alone.
